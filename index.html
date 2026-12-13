@@ -485,7 +485,10 @@ try{ fbq('init', '29607079795554996'); fbq('track', 'PageView'); }catch(e){}
       setTimeout(function(){ li.classList.add("visible"); }, delays[i] || 300);
     });
 
-    setTimeout(showResult, 2000);
+    // Al terminar el análisis, ir directamente al checkout con todos los parámetros UTM.
+    setTimeout(function(){
+      window.location.href = buildKiwifyUrl();
+    }, 2000);
   }
 
   /* ---------- Resultado dinámico ---------- */
